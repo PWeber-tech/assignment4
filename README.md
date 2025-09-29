@@ -1,6 +1,7 @@
 # Assignment 4 - Markdown Documentation Assignment
 This document is for comparing the format output of C's C99printf and python's print.
-> Different outputs can cause errors in other programs that utulize the output.
+> Different outputs can cause errors in other programs that utilize the output.
+![Python vs C](https://static0.makeuseofimages.com/wordpress/wp-content/uploads/2021/12/c-programming-vs-python-programming.jpg?q=50&fit=crop&w=1488&h=837&dpr=1.5)
 ## Integer Formatting
 ### C99 printf
 <b>Example code</b>
@@ -34,6 +35,7 @@ print(f"{32:05}")
   +32
 00032
 ```
+---
 ## Floating Format
 ### C99 printf
 <b>Example code</b>
@@ -72,6 +74,7 @@ print(f"{3.14159:e}")
 00003.14
 3.141590e+00
 ```
+---
 ## String Formatting
 ### C99 printf
 <b>Example Code</b>
@@ -106,7 +109,19 @@ Hello     !
      Hello!
    Hello  !
 ```
+---
+## Analysis
+We can see here that the code and resulting outputs between C's C99 printf and python are actually fairly similiar. This is because python is built on top of C, making the code very similiar. The old output is so similiar that sometimes you aren't able to tell the difference between the C and python code. 
+| type | Code C  | Code Py | Output |
+| ---- | ------ | ------- | --------- |
+| int | ```printf("%d", 32);``` | ```print(f"{32:2}")``` | 32 |
+| float | ```printf("%4.2f\n", 3.14159);``` | ```print(f"{3.14159:4.2f}")``` | 3.14 | 
+| string | ```printf("%-5s!\n", "Hello");``` | ```print(f"{"Hello":<5}!"``` | Hello! |
 
-| type | Code C | Output C | Code Py | Output Py |
-| ---- | ------ | -------- | ------- | --------- |
-| space padded | ```printf("%5d", 32);``` |    32 | 
+### Sources
+C99 printf reference
+e.g., https://en.cppreference.com/w/c/io/fprintf<br>
+Python old-style % formatting
+e.g., https://docs.python.org/3/library/stdtypes.html#printf-style-string-formatting<br>
+Python f-strings
+e.g., https://docs.python.org/3/reference/lexical_analysis.html#f-strings
